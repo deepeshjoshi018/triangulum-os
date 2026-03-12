@@ -670,6 +670,19 @@ body {
     border-bottom: 1px solid var(--os-border);
 }
 
+.browser-toolbar-left {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.browser-toolbar-right {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-left: auto;
+}
+
 .browser-nav-btn {
     width: 32px;
     height: 32px;
@@ -695,6 +708,28 @@ body {
     border-radius: 6px;
     color: var(--os-text);
     font-size: 13px;
+}
+
+.browser-vpn-indicator {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    background: rgba(0, 217, 255, 0.12);
+    border: 1px solid rgba(0, 217, 255, 0.6);
+    color: var(--os-success);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.browser-vpn-indicator.off {
+    background: rgba(255, 107, 157, 0.12);
+    border-color: rgba(255, 107, 157, 0.6);
+    color: var(--os-error);
+}
+
+.browser-vpn-indicator i {
+    font-size: 12px;
 }
 
 .browser-content {
@@ -905,6 +940,69 @@ body {
 
 .toggle-switch.active::after {
     left: 26px;
+}
+
+.wallpaper-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.wallpaper-option {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    background: #000;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wallpaper-option img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.wallpaper-option span {
+    position: absolute;
+    bottom: 6px;
+    left: 8px;
+    right: 8px;
+    font-size: 11px;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.wallpaper-option.active {
+    border-color: var(--os-primary);
+    box-shadow: 0 0 0 2px rgba(0, 168, 255, 0.4);
+}
+
+.wallpaper-upload {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.wallpaper-upload input[type="file"] {
+    flex: 1;
+    font-size: 12px;
+}
+
+.wallpaper-upload button {
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 6px;
+    border: none;
+    background: var(--os-primary);
+    color: #fff;
+    cursor: pointer;
 }
 
 /* Notifications */
@@ -1723,7 +1821,7 @@ body {
             </div>
             <div class="desktop-icon" onclick="openApp('browser')">
                 <i class="fas fa-globe"></i>
-                <span>Browser</span>
+                <span>Triangulum Browser</span>
             </div>
             <div class="desktop-icon" onclick="openApp('settings')">
                 <i class="fas fa-cog"></i>
@@ -1848,7 +1946,7 @@ body {
         <div class="window-header" onmousedown="startDrag(event, 'window-browser')">
             <div class="window-title">
                 <span style="font-size: 16px; font-weight: bold; color: var(--os-primary);">▲</span>
-                <span>TRIANGULUM BROWSER</span>
+                <span>Triangulum Browser</span>
             </div>
             <div class="window-controls">
                 <button class="window-btn" onclick="minimizeWindow('browser')" title="Minimize">
@@ -1864,28 +1962,39 @@ body {
         </div>
         <div class="window-content" style="display: flex; flex-direction: column; padding: 0;">
             <div class="browser-toolbar">
-                <button class="browser-nav-btn" onclick="showBrowserHome()" title="Home">
-                    <span style="font-size: 16px; font-weight: bold; color: var(--os-primary);">▲</span>
-                </button>
-                <button class="browser-nav-btn" onclick="browserGoBack()" title="Back">
-                    <i class="fas fa-arrow-left"></i>
-                </button>
-                <button class="browser-nav-btn" onclick="browserGoForward()" title="Forward">
-                    <i class="fas fa-arrow-right"></i>
-                </button>
-                <button class="browser-nav-btn" onclick="browserRefresh()" title="Refresh">
-                    <i class="fas fa-redo"></i>
-                </button>
+                <div class="browser-toolbar-left">
+                    <button class="browser-nav-btn" onclick="showBrowserHome()" title="Home">
+                        <span style="font-size: 18px; font-weight: bold; color: var(--os-primary);">▲</span>
+                    </button>
+                    <button class="browser-nav-btn" onclick="browserGoBack()" title="Back">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <button class="browser-nav-btn" onclick="browserGoForward()" title="Forward">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="browser-nav-btn" onclick="browserRefresh()" title="Refresh">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
                 <input type="text" class="browser-url" value="" placeholder="Search or enter URL..." id="browser-url" onkeypress="if(event.key==='Enter') browserGo()">
-                <button class="browser-nav-btn" onclick="browserGo()" title="Go">
-                    <i class="fas fa-arrow-right"></i>
-                </button>
+                <div class="browser-toolbar-right">
+                    <button class="browser-nav-btn" onclick="browserGo()" title="Go">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="browser-nav-btn" onclick="toggleBrowserShield()" title="Triangulum shield mode">
+                        <i class="fas fa-shield-alt"></i>
+                    </button>
+                    <div id="browser-vpn-indicator" class="browser-vpn-indicator off">
+                        <i class="fas fa-lock"></i>
+                        <span>Shield: Off</span>
+                    </div>
+                </div>
             </div>
             <div class="browser-content" id="browser-content">
                 <div class="browser-home" id="browser-home">
                     <div class="browser-logo">▲</div>
-                    <h1>TRIANGULUM BROWSER</h1>
-                    <p>Search the web or enter a URL</p>
+                    <h1>Triangulum Browser</h1>
+                    <p>Private search powered by DuckDuckGo (encrypted).</p>
                     <div class="search-box-container">
                         <input type="text" class="search-box" id="browser-search-box" placeholder="Search the web..." onkeypress="if(event.key==='Enter') performWebSearch()">
                         <button class="search-btn" onclick="performWebSearch()">
@@ -1894,6 +2003,7 @@ body {
                     </div>
                 </div>
                 <div class="browser-search-results" id="browser-search-results" style="display: none;"></div>
+                <div id="browser-iframe-container"></div>
             </div>
         </div>
     </div>
@@ -2061,7 +2171,7 @@ body {
             </div>
             <div class="start-menu-app" onclick="openApp('browser'); toggleStartMenu();">
                 <i class="fas fa-globe"></i>
-                <span>Browser</span>
+                <span>Triangulum Browser</span>
             </div>
             <div class="start-menu-app" onclick="openApp('settings'); toggleStartMenu();">
                 <i class="fas fa-cog"></i>
@@ -2365,6 +2475,10 @@ let browserHistoryIndex = -1;
 let calcDisplay = '0';
 let calcExpression = '';
 
+// Wallpaper state
+let currentWallpaper = localStorage.getItem('triangulum-wallpaper') || 'default';
+let customWallpaperData = localStorage.getItem('triangulum-wallpaper-custom') || null;
+
 // Editor State
 let editorCurrentFile = null;
 let editorContent = '';
@@ -2384,6 +2498,12 @@ function initOS() {
     setInterval(updateTime, 1000);
     loadFileManager();
     loadSettings();
+    // Apply saved wallpaper on boot so it persists after refresh
+    try {
+        setWallpaper(currentWallpaper);
+    } catch (e) {
+        console.warn('Failed to apply saved wallpaper', e);
+    }
     
     // Terminal input handler
     const terminalInput = document.getElementById('terminal-input');
@@ -2727,7 +2847,7 @@ function addToTaskbar(appId) {
     const appNames = {
         'file-manager': { name: 'File Manager', icon: 'fa-folder' },
         'terminal': { name: 'Terminal', icon: 'fa-terminal' },
-        'browser': { name: 'TRIANGULUM BROWSER', icon: 'fa-globe' },
+        'browser': { name: 'Triangulum Browser', icon: 'fa-globe' },
         'settings': { name: 'Settings', icon: 'fa-cog' },
         'calculator': { name: 'Calculator', icon: 'fa-calculator' },
         'editor': { name: 'Text Editor', icon: 'fa-file-alt' },
@@ -2946,6 +3066,22 @@ function browserGoBack() {
     }
 }
 
+function toggleBrowserShield() {
+    const indicator = document.getElementById('browser-vpn-indicator');
+    if (!indicator) return;
+
+    const isOff = indicator.classList.contains('off');
+    if (isOff) {
+        indicator.classList.remove('off');
+        indicator.querySelector('span').textContent = 'Shield: On';
+        showNotification('Triangulum Browser', 'Shield mode enabled. Searches use encrypted DuckDuckGo. Note: your IP is still visible to websites – use a real VPN/Tor for full anonymity.');
+    } else {
+        indicator.classList.add('off');
+        indicator.querySelector('span').textContent = 'Shield: Off';
+        showNotification('Triangulum Browser', 'Shield mode disabled.');
+    }
+}
+
 function browserGoForward() {
     if (browserHistoryIndex < browserHistory.length - 1) {
         browserHistoryIndex++;
@@ -2988,7 +3124,7 @@ function browserGo() {
     loadBrowserPage(url);
 }
 
-// Real Web Search Function
+// Real Web Search Function (loads inside Triangulum Browser)
 async function performWebSearch(query) {
     const searchBox = document.getElementById('browser-search-box');
     const urlInput = document.getElementById('browser-url');
@@ -3007,73 +3143,36 @@ async function performWebSearch(query) {
         return;
     }
     
-    const content = document.getElementById('browser-content');
-    const home = document.getElementById('browser-home');
-    const results = document.getElementById('browser-search-results');
+    // Build DuckDuckGo search URL
+    const searchUrl = `https://duckduckgo.com/?q=${encodeURIComponent(searchQuery)}`;
     
-    // Clear previous content
-    if (content) {
-        const oldIframe = content.querySelector('iframe');
-        if (oldIframe) oldIframe.remove();
-    }
-    
-    // Update URL bar
-    if (urlInput) urlInput.value = searchQuery;
+    // Update URL bar (will be set again by loadBrowserPage)
+    if (urlInput) urlInput.value = searchUrl;
     if (searchBox) searchBox.value = searchQuery;
     
-    // Show loading
-    if (home) home.style.display = 'none';
-    if (results) {
-        results.style.display = 'block';
-        results.innerHTML = '<div style="text-align: center; padding: 40px;"><i class="fas fa-spinner fa-spin" style="font-size: 48px; color: var(--os-primary);"></i><p style="margin-top: 20px;">Searching the web...</p></div>';
-    }
-    
-    // Use DuckDuckGo HTML search - always use iframe for reliability
-    const searchUrl = `https://html.duckduckgo.com/html/?q=${encodeURIComponent(searchQuery)}`;
-    
-    // Always use iframe for search - most reliable method
-    if (results) {
-        results.innerHTML = `
-            <div style="text-align: center; padding: 20px; background: #f5f5f5; border-bottom: 1px solid #ddd; margin-bottom: 0;">
-                <h2 style="color: #333; margin-bottom: 10px;">Search Results for: "${searchQuery}"</h2>
-                <p style="color: #666;">Loading real-time search results...</p>
-            </div>
-            <iframe id="search-iframe" src="${searchUrl}" 
-                    style="width: 100%; height: calc(100vh - 350px); min-height: 600px; border: none;"
-                    allow="fullscreen"
-                    loading="lazy"></iframe>
-        `;
-    }
-    
-    // Add to history
+    // Update history so back/forward work
     browserHistory = browserHistory.slice(0, browserHistoryIndex + 1);
     browserHistory.push(searchUrl);
     browserHistoryIndex = browserHistory.length - 1;
     
-    // Update URL bar with search URL
-    if (urlInput) urlInput.value = searchUrl;
+    // Load search results inside the Triangulum Browser window
+    loadBrowserPage(searchUrl);
 }
 
 function loadBrowserPage(url) {
     if (!url || url === '#') return;
     
-    const content = document.getElementById('browser-content');
     const home = document.getElementById('browser-home');
     const results = document.getElementById('browser-search-results');
+    const iframeContainer = document.getElementById('browser-iframe-container');
     
     // Hide home and results
     if (home) home.style.display = 'none';
     if (results) results.style.display = 'none';
     
-    // Clear previous iframes
-    if (content) {
-        const oldIframe = content.querySelector('iframe');
-        if (oldIframe) oldIframe.remove();
-    }
-    
-    // Show loading
-    if (content) {
-        content.innerHTML = '<div style="text-align: center; padding: 50px;"><i class="fas fa-spinner fa-spin" style="font-size: 48px; color: var(--os-primary);"></i><p style="margin-top: 20px;">Loading...</p></div>';
+    // Clear previous iframe
+    if (iframeContainer) {
+        iframeContainer.innerHTML = '';
     }
     
     // Ensure URL has protocol
@@ -3086,9 +3185,14 @@ function loadBrowserPage(url) {
     const urlInput = document.getElementById('browser-url');
     if (urlInput) urlInput.value = finalUrl;
     
+    // Show loading
+    if (iframeContainer) {
+        iframeContainer.innerHTML = '<div style="text-align: center; padding: 50px;"><i class="fas fa-spinner fa-spin" style="font-size: 48px; color: var(--os-primary);"></i><p style="margin-top: 20px;">Loading...</p></div>';
+    }
+    
     // Use iframe for real browsing
     setTimeout(() => {
-        if (content) {
+        if (iframeContainer) {
             const iframe = document.createElement('iframe');
             iframe.id = 'browser-iframe';
             iframe.style.width = '100%';
@@ -3103,7 +3207,7 @@ function loadBrowserPage(url) {
                 console.log('Page loaded:', finalUrl);
             };
             iframe.onerror = () => {
-                content.innerHTML = `
+                iframeContainer.innerHTML = `
                     <div style="padding: 20px; text-align: center;">
                         <h2 style="color: var(--os-error);">Unable to load page</h2>
                         <p>Due to browser security restrictions, some websites cannot be loaded in an iframe.</p>
@@ -3113,8 +3217,8 @@ function loadBrowserPage(url) {
                     </div>
                 `;
             };
-            content.innerHTML = '';
-            content.appendChild(iframe);
+            iframeContainer.innerHTML = '';
+            iframeContainer.appendChild(iframe);
         }
     }, 100);
 }
@@ -3122,18 +3226,14 @@ function loadBrowserPage(url) {
 function showBrowserHome() {
     const home = document.getElementById('browser-home');
     const results = document.getElementById('browser-search-results');
-    const content = document.getElementById('browser-content');
+    const iframeContainer = document.getElementById('browser-iframe-container');
     
     if (home) home.style.display = 'block';
     if (results) results.style.display = 'none';
     
     // Clear iframe if exists
-    if (content) {
-        const iframe = content.querySelector('iframe');
-        if (iframe) {
-            iframe.remove();
-        }
-        content.innerHTML = '';
+    if (iframeContainer) {
+        iframeContainer.innerHTML = '';
     }
     
     const urlInput = document.getElementById('browser-url');
@@ -3212,8 +3312,69 @@ function switchSettingsCategory(category) {
                         <span>x64</span>
                     </div>
                     <div class="setting-item">
+                        <label>Platform</label>
+                        <span>Web-based Operating System</span>
+                    </div>
+                    <div class="setting-item">
                         <label>Uptime</label>
                         <span id="uptime">Calculating...</span>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Developer Info</h3>
+                    <div class="setting-item">
+                        <label>Developer</label>
+                        <span>Deepesh Joshi</span>
+                    </div>
+                    <div class="setting-item">
+                        <label>Interface</label>
+                        <span>Modern Web Desktop UI</span>
+                    </div>
+                    <div class="setting-item">
+                        <label>Browser Engine</label>
+                        <span>WebView / Browser Based</span>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Project Info</h3>
+                    <div class="setting-item">
+                        <label>Project Status</label>
+                        <span>Active Development</span>
+                    </div>
+                    <div class="setting-item">
+                        <label>First Release</label>
+                        <span>2026</span>
+                    </div>
+                    <div class="setting-item">
+                        <label>Update Channel</label>
+                        <span>Stable</span>
+                    </div>
+                    <div class="setting-item">
+                        <label>GitHub</label>
+                        <span><a href="https://github.com/deepeshjoshi018" target="_blank" style="color: var(--os-primary); text-decoration: underline;">github.com/deepeshjoshi018</a></span>
+                    </div>
+                    <div class="setting-item">
+                        <label>Help Center</label>
+                        <span><a href="https://help.triangulumos.local" target="_blank" style="color: var(--os-primary); text-decoration: underline;">help.triangulumos.local</a></span>
+                    </div>
+                    <div class="setting-item">
+                        <label>Support Email</label>
+                        <span><a href="mailto:vlogsnature05@gmail.com" style="color: var(--os-primary); text-decoration: underline;">vlogsnature05@gmail.com</a></span>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>System Features</h3>
+                    <div class="setting-item">
+                        <label>System Type</label>
+                        <span>Portable Web OS</span>
+                    </div>
+                    <div class="setting-item">
+                        <label>Security</label>
+                        <span>Encrypted Environment</span>
+                    </div>
+                    <div class="setting-item">
+                        <label>Performance</label>
+                        <span>Optimized for Low-End</span>
                     </div>
                 </div>
                 <div class="settings-section">
@@ -3246,7 +3407,30 @@ function switchSettingsCategory(category) {
                         <span>Dark</span>
                     </div>
                 </div>
+                <div class="settings-section">
+                    <h3>Wallpaper</h3>
+                    <div class="wallpaper-grid" id="wallpaper-grid">
+                        <div class="wallpaper-option" data-wallpaper="default" style="background: linear-gradient(135deg, #1e1e2e 0%, #27293d 50%, #1e1e2e 100%);">
+                            <span>Default Gradient</span>
+                        </div>
+                        <div class="wallpaper-option" data-wallpaper="triangulum">
+                            <img src="../assets/c__Users_ASUS_AppData_Roaming_Cursor_User_workspaceStorage_a698447f3029a3dfad18d325032efb52_images_image-7c2be7db-ab72-4d4f-8169-1399ea8b57cb.png" alt="Triangulum wallpaper">
+                            <span>Triangulum Logo</span>
+                        </div>
+                        <div class="wallpaper-option" data-wallpaper="triangulum-blue" style="background: radial-gradient(circle at 20% 20%, #38bdf8 0%, transparent 55%), radial-gradient(circle at 80% 80%, #6366f1 0%, transparent 55%), linear-gradient(135deg, #020617 0%, #0f172a 60%, #020617 100%);">
+                            <span>Triangulum Blue</span>
+                        </div>
+                        <div class="wallpaper-option" data-wallpaper="triangulum-aurora" style="background: radial-gradient(circle at 10% 10%, #f97316 0%, transparent 50%), radial-gradient(circle at 90% 20%, #ec4899 0%, transparent 55%), radial-gradient(circle at 50% 90%, #22c55e 0%, transparent 55%), linear-gradient(135deg, #020617 0%, #111827 60%, #020617 100%);">
+                            <span>Triangulum Aurora</span>
+                        </div>
+                    </div>
+                    <div class="wallpaper-upload">
+                        <input type="file" id="wallpaper-upload-input" accept="image/*">
+                        <button onclick="applyCustomWallpaper()">Apply</button>
+                    </div>
+                </div>
             `;
+            setTimeout(initWallpaperOptions, 0);
             break;
         case 'network':
             const isOnline = navigator.onLine;
@@ -3318,10 +3502,125 @@ function switchSettingsCategory(category) {
     }
     
     main.innerHTML = html;
+    if (category === 'display') {
+        initWallpaperOptions();
+    }
     if (category === 'system') {
         updateUptime();
         setInterval(updateUptime, 1000);
     }
+}
+
+function initWallpaperOptions() {
+    const grid = document.getElementById('wallpaper-grid');
+    if (!grid) return;
+
+    grid.querySelectorAll('.wallpaper-option').forEach(opt => {
+        if (opt.dataset.wallpaper === currentWallpaper) {
+            opt.classList.add('active');
+        }
+        opt.onclick = () => {
+            const id = opt.dataset.wallpaper;
+            setWallpaper(id);
+            grid.querySelectorAll('.wallpaper-option').forEach(o => o.classList.remove('active'));
+            opt.classList.add('active');
+        };
+    });
+
+    if (customWallpaperData && !grid.querySelector('[data-wallpaper="custom"]')) {
+        const customDiv = document.createElement('div');
+        customDiv.className = 'wallpaper-option';
+        customDiv.dataset.wallpaper = 'custom';
+        customDiv.innerHTML = `<img src="${customWallpaperData}" alt="Custom wallpaper"><span>Custom</span>`;
+        grid.appendChild(customDiv);
+        customDiv.onclick = () => {
+            setWallpaper('custom');
+            grid.querySelectorAll('.wallpaper-option').forEach(o => o.classList.remove('active'));
+            customDiv.classList.add('active');
+        };
+    }
+}
+
+function setWallpaper(id) {
+    currentWallpaper = id;
+    localStorage.setItem('triangulum-wallpaper', id);
+
+    const desktop = document.getElementById('desktop');
+    if (!desktop) return;
+
+    if (id === 'default') {
+        desktop.style.background = 'linear-gradient(135deg, #1e1e2e 0%, #27293d 50%, #1e1e2e 100%)';
+        desktop.style.backgroundImage =
+            'radial-gradient(circle at 20% 30%, rgba(0, 168, 255, 0.1) 0%, transparent 50%),' +
+            'radial-gradient(circle at 80% 70%, rgba(255, 107, 157, 0.1) 0%, transparent 50%)';
+        desktop.style.backgroundSize = '';
+        desktop.style.backgroundRepeat = '';
+        desktop.style.backgroundPosition = '';
+    } else if (id === 'triangulum') {
+        desktop.style.backgroundImage = 'url("../assets/c__Users_ASUS_AppData_Roaming_Cursor_User_workspaceStorage_a698447f3029a3dfad18d325032efb52_images_image-7c2be7db-ab72-4d4f-8169-1399ea8b57cb.png")';
+        desktop.style.backgroundSize = 'cover';
+        desktop.style.backgroundRepeat = 'no-repeat';
+        desktop.style.backgroundPosition = 'center';
+    } else if (id === 'triangulum-blue') {
+        desktop.style.backgroundImage =
+            'radial-gradient(circle at 20% 20%, #38bdf8 0%, transparent 55%),' +
+            'radial-gradient(circle at 80% 80%, #6366f1 0%, transparent 55%),' +
+            'linear-gradient(135deg, #020617 0%, #0f172a 60%, #020617 100%)';
+        desktop.style.backgroundSize = 'cover';
+        desktop.style.backgroundRepeat = 'no-repeat';
+        desktop.style.backgroundPosition = 'center';
+    } else if (id === 'triangulum-aurora') {
+        desktop.style.backgroundImage =
+            'radial-gradient(circle at 10% 10%, #f97316 0%, transparent 50%),' +
+            'radial-gradient(circle at 90% 20%, #ec4899 0%, transparent 55%),' +
+            'radial-gradient(circle at 50% 90%, #22c55e 0%, transparent 55%),' +
+            'linear-gradient(135deg, #020617 0%, #111827 60%, #020617 100%)';
+        desktop.style.backgroundSize = 'cover';
+        desktop.style.backgroundRepeat = 'no-repeat';
+        desktop.style.backgroundPosition = 'center';
+    } else if (id === 'custom' && customWallpaperData) {
+        desktop.style.backgroundImage = `url('${customWallpaperData}')`;
+        desktop.style.backgroundSize = 'cover';
+        desktop.style.backgroundRepeat = 'no-repeat';
+        desktop.style.backgroundPosition = 'center';
+    }
+}
+
+function applyCustomWallpaper() {
+    const input = document.getElementById('wallpaper-upload-input');
+    if (!input || !input.files || !input.files[0]) {
+        showNotification('Settings', 'Please select an image first.');
+        return;
+    }
+
+    const file = input.files[0];
+    const reader = new FileReader();
+    reader.onload = function (e) {
+        customWallpaperData = e.target.result;
+        localStorage.setItem('triangulum-wallpaper-custom', customWallpaperData);
+        setWallpaper('custom');
+
+        const grid = document.getElementById('wallpaper-grid');
+        if (grid) {
+            let customDiv = grid.querySelector('[data-wallpaper="custom"]');
+            if (!customDiv) {
+                customDiv = document.createElement('div');
+                customDiv.className = 'wallpaper-option';
+                customDiv.dataset.wallpaper = 'custom';
+                grid.appendChild(customDiv);
+            }
+            customDiv.innerHTML = `<img src="${customWallpaperData}" alt="Custom wallpaper"><span>Custom</span>`;
+            grid.querySelectorAll('.wallpaper-option').forEach(o => o.classList.remove('active'));
+            customDiv.classList.add('active');
+            customDiv.onclick = () => {
+                setWallpaper('custom');
+                grid.querySelectorAll('.wallpaper-option').forEach(o => o.classList.remove('active'));
+                customDiv.classList.add('active');
+            };
+        }
+        showNotification('Settings', 'Custom wallpaper applied.');
+    };
+    reader.readAsDataURL(file);
 }
 
 function loadSettings() {
@@ -3451,12 +3750,12 @@ function showAppSwitcher() {
     list.innerHTML = '';
     const runningApps = [];
     
-    document.querySelectorAll('.window.active, .window:not(.minimized)').forEach(window => {
+        document.querySelectorAll('.window.active, .window:not(.minimized)').forEach(window => {
         const appId = window.id.replace('window-', '');
         const appNames = {
             'file-manager': { name: 'File Manager', icon: 'fa-folder' },
             'terminal': { name: 'Terminal', icon: 'fa-terminal' },
-            'browser': { name: 'TRIANGULUM BROWSER', icon: 'fa-globe' },
+            'browser': { name: 'Triangulum Browser', icon: 'fa-globe' },
             'settings': { name: 'Settings', icon: 'fa-cog' },
             'calculator': { name: 'Calculator', icon: 'fa-calculator' },
             'editor': { name: 'Text Editor', icon: 'fa-file-alt' }
@@ -3688,4 +3987,4 @@ document.getElementById('desktop').addEventListener('click', (e) => {
 });
 </script>
 </body>
-</html>image.png
+</html>
