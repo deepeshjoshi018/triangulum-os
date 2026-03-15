@@ -48,6 +48,125 @@ body {
     bottom: 0;
 }
 
+/* Auth / Lock Screen */
+.auth-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at top, rgba(0, 168, 255, 0.25) 0, rgba(0, 0, 0, 0.95) 55%);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100000;
+}
+
+.auth-overlay.active {
+    display: flex;
+}
+
+.auth-card {
+    background: rgba(24, 24, 37, 0.98);
+    border-radius: 16px;
+    padding: 28px 24px 20px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.auth-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.auth-logo-icon {
+    width: 28px;
+    height: 28px;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-bottom: 24px solid var(--os-primary);
+    filter: drop-shadow(0 0 12px rgba(0, 168, 255, 0.8));
+}
+
+.auth-logo-text {
+    font-weight: 600;
+    letter-spacing: 4px;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.auth-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.auth-subtitle {
+    font-size: 12px;
+    color: var(--os-text-dim);
+    margin-bottom: 18px;
+}
+
+.auth-form-group {
+    margin-bottom: 12px;
+}
+
+.auth-form-group label {
+    display: block;
+    font-size: 12px;
+    color: var(--os-text-dim);
+    margin-bottom: 4px;
+}
+
+.auth-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--os-border);
+    background: rgba(15, 23, 42, 0.9);
+    color: var(--os-text);
+    font-size: 13px;
+}
+
+.auth-input:focus {
+    outline: none;
+    border-color: var(--os-primary);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4);
+}
+
+.auth-actions {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.auth-button-primary {
+    flex: 1;
+    padding: 9px 12px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, var(--os-primary) 0%, var(--os-primary-dark) 100%);
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.auth-button-primary:hover {
+    filter: brightness(1.05);
+}
+
+.auth-hint {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--os-text-dim);
+    text-align: center;
+}
+
 /* Boot/Loading Screen */
 .boot-screen {
     position: fixed;
@@ -98,6 +217,40 @@ body {
     letter-spacing: 6px;
     animation: simpleFadeIn 1s ease-in;
     text-align: center;
+}
+
+.boot-log-panel {
+    position: absolute;
+    left: 32px;
+    bottom: 32px;
+    right: 32px;
+    max-width: 720px;
+    margin: 0 auto;
+    background: rgba(10, 10, 10, 0.9);
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    padding: 10px 12px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 11px;
+    color: #cbd5f5;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+}
+
+.boot-log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    color: #9ca3af;
+}
+
+.boot-log-body {
+    max-height: 140px;
+    overflow: hidden;
+}
+
+.boot-log-line {
+    white-space: nowrap;
 }
 
 @keyframes simplePulse {
@@ -796,6 +949,45 @@ body {
     color: #545454;
     font-size: 14px;
     line-height: 1.6;
+}
+
+.search-result-meta {
+    font-size: 11px;
+    color: #9ca3af;
+    margin-top: 6px;
+}
+
+@keyframes wallpaperAuroraMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 50% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes wallpaperOceanDrift {
+    0% {
+        background-position: 0% 0%;
+    }
+    100% {
+        background-position: 100% 100%;
+    }
+}
+
+@keyframes wallpaperGridPulse {
+    0% {
+        opacity: 0.9;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.9;
+    }
 }
 
 .browser-home {
@@ -1799,11 +1991,46 @@ body {
 </style>
 </head>
 <body>
+    <!-- Auth / Lock Screen -->
+    <div class="auth-overlay" id="auth-overlay">
+        <div class="auth-card" id="auth-card">
+            <div class="auth-logo">
+                <div class="auth-logo-icon"></div>
+                <div class="auth-logo-text">TRIANGULUM OS</div>
+            </div>
+            <div class="auth-title" id="auth-title">Welcome</div>
+            <div class="auth-subtitle" id="auth-subtitle">Create your Triangulum user to start.</div>
+            <div class="auth-form-group">
+                <label for="auth-username">Username</label>
+                <input type="text" id="auth-username" class="auth-input" autocomplete="username">
+            </div>
+            <div class="auth-form-group">
+                <label for="auth-password">Password</label>
+                <input type="password" id="auth-password" class="auth-input" autocomplete="current-password">
+            </div>
+            <div class="auth-form-group" id="auth-password-confirm-group" style="display: none;">
+                <label for="auth-password-confirm">Confirm Password</label>
+                <input type="password" id="auth-password-confirm" class="auth-input" autocomplete="new-password">
+            </div>
+            <div class="auth-actions">
+                <button class="auth-button-primary" id="auth-submit-btn">Continue</button>
+            </div>
+            <div class="auth-hint" id="auth-hint"></div>
+        </div>
+    </div>
+
     <!-- Boot Screen -->
     <div class="boot-screen" id="boot-screen">
         <div class="boot-logo-container">
             <div class="boot-triangle"></div>
             <div class="boot-text">TRIANGULUM</div>
+        </div>
+        <div class="boot-log-panel">
+            <div class="boot-log-header">
+                <span>Triangulum OS boot log</span>
+                <span id="boot-log-status">initializing...</span>
+            </div>
+            <div class="boot-log-body" id="boot-log"></div>
         </div>
     </div>
 
@@ -2452,20 +2679,67 @@ const fileSystem = {
     }
 };
 
+// Fancy boot sequence like Linux
+const bootMessages = [
+    '[ OK ] Booting Triangulum OS (web build)...',
+    '[ OK ] Initializing virtual file system /home/triangulum',
+    '[ OK ] Mounting user space',
+    '[ OK ] Starting Triangulum display server',
+    '[ OK ] Loading desktop environment',
+    '[ OK ] Initializing Triangulum Browser',
+    '[ OK ] Starting terminal service',
+    '[ OK ] Applying user settings',
+    '[ OK ] Preparing lock screen and security context',
+    '[ OK ] System ready. Handing off to login manager...'
+];
+
+function startBootSequence() {
+    const logEl = document.getElementById('boot-log');
+    const statusEl = document.getElementById('boot-log-status');
+    if (!logEl) {
+        hideBootScreen();
+        return;
+    }
+
+    logEl.innerHTML = '';
+    let index = 0;
+
+    const interval = setInterval(() => {
+        if (index >= bootMessages.length) {
+            clearInterval(interval);
+            if (statusEl) statusEl.textContent = 'done';
+            setTimeout(hideBootScreen, 600);
+            return;
+        }
+        const line = document.createElement('div');
+        line.className = 'boot-log-line';
+        line.textContent = bootMessages[index++];
+        logEl.appendChild(line);
+        logEl.scrollTop = logEl.scrollHeight;
+
+        if (statusEl) {
+            statusEl.textContent = `step ${index}/${bootMessages.length}`;
+        }
+    }, 250);
+}
+
 // Boot Screen
 function hideBootScreen() {
-    setTimeout(() => {
-        const bootScreen = document.getElementById('boot-screen');
-        if (bootScreen) {
-            bootScreen.style.opacity = '0';
-            bootScreen.style.transition = 'opacity 0.5s ease-out';
-            setTimeout(() => {
-                bootScreen.classList.add('hidden');
-                initOS();
-            }, 500);
-        }
-    }, 3000); // Show boot screen for 3 seconds
+    const bootScreen = document.getElementById('boot-screen');
+    if (bootScreen) {
+        bootScreen.style.opacity = '0';
+        bootScreen.style.transition = 'opacity 0.5s ease-out';
+        setTimeout(() => {
+            bootScreen.classList.add('hidden');
+            showAuthScreen();
+        }, 500);
+    } else {
+        showAuthScreen();
+    }
 }
+
+// Auth / User State
+let currentUser = null;
 
 // Browser History
 let browserHistory = [];
@@ -2578,6 +2852,178 @@ function initOS() {
         }
         lastTouchEnd = now;
     }, false);
+}
+
+function hashPassword(pwd) {
+    // Simple hash for demo purposes only
+    let hash = 0;
+    for (let i = 0; i < pwd.length; i++) {
+        hash = (hash * 31 + pwd.charCodeAt(i)) >>> 0;
+    }
+    return hash.toString(16);
+}
+
+function getStoredUser() {
+    try {
+        const raw = localStorage.getItem('triangulum-user');
+        return raw ? JSON.parse(raw) : null;
+    } catch {
+        return null;
+    }
+}
+
+function showAuthScreen() {
+    const overlay = document.getElementById('auth-overlay');
+    if (!overlay) {
+        initOS();
+        return;
+    }
+
+    const user = getStoredUser();
+    const titleEl = document.getElementById('auth-title');
+    const subtitleEl = document.getElementById('auth-subtitle');
+    const usernameEl = document.getElementById('auth-username');
+    const passwordEl = document.getElementById('auth-password');
+    const passwordConfirmGroup = document.getElementById('auth-password-confirm-group');
+    const passwordConfirmEl = document.getElementById('auth-password-confirm');
+    const submitBtn = document.getElementById('auth-submit-btn');
+    const hintEl = document.getElementById('auth-hint');
+
+    overlay.classList.add('active');
+    hintEl.textContent = '';
+
+    if (!user) {
+        // First-time setup
+        titleEl.textContent = 'Create your user';
+        subtitleEl.textContent = 'Set a username and password for Triangulum OS.';
+        usernameEl.value = '';
+        usernameEl.disabled = false;
+        passwordEl.value = '';
+        passwordConfirmEl.value = '';
+        passwordConfirmGroup.style.display = 'block';
+        submitBtn.textContent = 'Create & Login';
+    } else {
+        // Login
+        titleEl.textContent = 'Welcome back';
+        subtitleEl.textContent = `User: ${user.username}`;
+        usernameEl.value = user.username;
+        usernameEl.disabled = true;
+        passwordEl.value = '';
+        passwordConfirmGroup.style.display = 'none';
+        submitBtn.textContent = 'Unlock';
+    }
+
+    submitBtn.onclick = () => {
+        hintEl.textContent = '';
+        if (!user) {
+            const uname = usernameEl.value.trim();
+            const pwd = passwordEl.value;
+            const pwd2 = passwordConfirmEl.value;
+            if (!uname || !pwd || !pwd2) {
+                hintEl.textContent = 'Please fill all fields.';
+                return;
+            }
+            if (pwd !== pwd2) {
+                hintEl.textContent = 'Passwords do not match.';
+                return;
+            }
+            const stored = {
+                username: uname,
+                passwordHash: hashPassword(pwd),
+            };
+            localStorage.setItem('triangulum-user', JSON.stringify(stored));
+            currentUser = stored;
+        } else {
+            const pwd = passwordEl.value;
+            if (!pwd) {
+                hintEl.textContent = 'Enter your password.';
+                return;
+            }
+            const hash = hashPassword(pwd);
+            if (hash !== user.passwordHash) {
+                hintEl.textContent = 'Incorrect password.';
+                return;
+            }
+            currentUser = user;
+        }
+
+        overlay.classList.remove('active');
+        initOS();
+    };
+
+    passwordEl.onkeypress = (e) => {
+        if (e.key === 'Enter') submitBtn.click();
+    };
+    if (!user && passwordConfirmEl) {
+        passwordConfirmEl.onkeypress = (e) => {
+            if (e.key === 'Enter') submitBtn.click();
+        };
+    }
+
+    setTimeout(() => {
+        (user ? passwordEl : usernameEl).focus();
+    }, 0);
+}
+
+function openChangePasswordDialog() {
+    const user = getStoredUser();
+    if (!user) {
+        showNotification('Security', 'No user configured yet.');
+        return;
+    }
+
+    const overlay = document.getElementById('auth-overlay');
+    if (!overlay) return;
+
+    const titleEl = document.getElementById('auth-title');
+    const subtitleEl = document.getElementById('auth-subtitle');
+    const usernameEl = document.getElementById('auth-username');
+    const passwordEl = document.getElementById('auth-password');
+    const passwordConfirmGroup = document.getElementById('auth-password-confirm-group');
+    const passwordConfirmEl = document.getElementById('auth-password-confirm');
+    const submitBtn = document.getElementById('auth-submit-btn');
+    const hintEl = document.getElementById('auth-hint');
+
+    overlay.classList.add('active');
+    titleEl.textContent = 'Change password';
+    subtitleEl.textContent = `User: ${user.username}`;
+    usernameEl.value = user.username;
+    usernameEl.disabled = true;
+    passwordEl.value = '';
+    passwordConfirmEl.value = '';
+    passwordConfirmGroup.style.display = 'block';
+    submitBtn.textContent = 'Save Password';
+    hintEl.textContent = 'Enter new password and confirm.';
+
+    submitBtn.onclick = () => {
+        const newPwd = passwordEl.value;
+        const newPwd2 = passwordConfirmEl.value;
+        if (!newPwd || !newPwd2) {
+            hintEl.textContent = 'Please fill both password fields.';
+            return;
+        }
+        if (newPwd !== newPwd2) {
+            hintEl.textContent = 'Passwords do not match.';
+            return;
+        }
+        const stored = {
+            username: user.username,
+            passwordHash: hashPassword(newPwd),
+        };
+        localStorage.setItem('triangulum-user', JSON.stringify(stored));
+        currentUser = stored;
+        overlay.classList.remove('active');
+        showNotification('Security', 'Password updated successfully.');
+    };
+
+    passwordEl.onkeypress = (e) => {
+        if (e.key === 'Enter') submitBtn.click();
+    };
+    passwordConfirmEl.onkeypress = (e) => {
+        if (e.key === 'Enter') submitBtn.click();
+    };
+
+    setTimeout(() => passwordEl.focus(), 0);
 }
 
 // Time update
@@ -3143,20 +3589,20 @@ async function performWebSearch(query) {
         return;
     }
     
-    // Build DuckDuckGo search URL
-    const searchUrl = `https://duckduckgo.com/?q=${encodeURIComponent(searchQuery)}`;
+    // Build internal search URL that will be handled by loadBrowserPage
+    const internalUrl = `/browser/search.html?q=${encodeURIComponent(searchQuery)}`;
     
-    // Update URL bar (will be set again by loadBrowserPage)
-    if (urlInput) urlInput.value = searchUrl;
+    // Update URL bar
+    if (urlInput) urlInput.value = internalUrl;
     if (searchBox) searchBox.value = searchQuery;
     
     // Update history so back/forward work
     browserHistory = browserHistory.slice(0, browserHistoryIndex + 1);
-    browserHistory.push(searchUrl);
+    browserHistory.push(internalUrl);
     browserHistoryIndex = browserHistory.length - 1;
     
-    // Load search results inside the Triangulum Browser window
-    loadBrowserPage(searchUrl);
+    // Load internal search results page inside the Triangulum Browser window
+    loadBrowserPage(internalUrl);
 }
 
 function loadBrowserPage(url) {
@@ -3166,7 +3612,21 @@ function loadBrowserPage(url) {
     const results = document.getElementById('browser-search-results');
     const iframeContainer = document.getElementById('browser-iframe-container');
     
-    // Hide home and results
+    // Internal Triangulum search page
+    if (url.startsWith('/browser/search.html')) {
+        const urlInput = document.getElementById('browser-url');
+        if (urlInput) urlInput.value = url;
+        
+        if (home) home.style.display = 'none';
+        if (iframeContainer) iframeContainer.innerHTML = '';
+        if (results) {
+            results.style.display = 'block';
+            renderInternalSearchPage(url);
+        }
+        return;
+    }
+    
+    // Hide home and results for normal web pages
     if (home) home.style.display = 'none';
     if (results) results.style.display = 'none';
     
@@ -3413,10 +3873,6 @@ function switchSettingsCategory(category) {
                         <div class="wallpaper-option" data-wallpaper="default" style="background: linear-gradient(135deg, #1e1e2e 0%, #27293d 50%, #1e1e2e 100%);">
                             <span>Default Gradient</span>
                         </div>
-                        <div class="wallpaper-option" data-wallpaper="triangulum">
-                            <img src="../assets/c__Users_ASUS_AppData_Roaming_Cursor_User_workspaceStorage_a698447f3029a3dfad18d325032efb52_images_image-7c2be7db-ab72-4d4f-8169-1399ea8b57cb.png" alt="Triangulum wallpaper">
-                            <span>Triangulum Logo</span>
-                        </div>
                         <div class="wallpaper-option" data-wallpaper="triangulum-blue" style="background: radial-gradient(circle at 20% 20%, #38bdf8 0%, transparent 55%), radial-gradient(circle at 80% 80%, #6366f1 0%, transparent 55%), linear-gradient(135deg, #020617 0%, #0f172a 60%, #020617 100%);">
                             <span>Triangulum Blue</span>
                         </div>
@@ -3496,6 +3952,12 @@ function switchSettingsCategory(category) {
                         <label>Data Collection</label>
                         <div class="toggle-switch" onclick="toggleSetting('dataCollection', this)"></div>
                     </div>
+                    <div class="setting-item">
+                        <label>Change Login Password</label>
+                        <button onclick="openChangePasswordDialog()" style="padding: 6px 12px; background: var(--os-primary); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px;">
+                            Update Password
+                        </button>
+                    </div>
                 </div>
             `;
             break;
@@ -3548,6 +4010,9 @@ function setWallpaper(id) {
     const desktop = document.getElementById('desktop');
     if (!desktop) return;
 
+    // Reset animation before applying a new wallpaper
+    desktop.style.animation = '';
+
     if (id === 'default') {
         desktop.style.background = 'linear-gradient(135deg, #1e1e2e 0%, #27293d 50%, #1e1e2e 100%)';
         desktop.style.backgroundImage =
@@ -3556,11 +4021,6 @@ function setWallpaper(id) {
         desktop.style.backgroundSize = '';
         desktop.style.backgroundRepeat = '';
         desktop.style.backgroundPosition = '';
-    } else if (id === 'triangulum') {
-        desktop.style.backgroundImage = 'url("../assets/c__Users_ASUS_AppData_Roaming_Cursor_User_workspaceStorage_a698447f3029a3dfad18d325032efb52_images_image-7c2be7db-ab72-4d4f-8169-1399ea8b57cb.png")';
-        desktop.style.backgroundSize = 'cover';
-        desktop.style.backgroundRepeat = 'no-repeat';
-        desktop.style.backgroundPosition = 'center';
     } else if (id === 'triangulum-blue') {
         desktop.style.backgroundImage =
             'radial-gradient(circle at 20% 20%, #38bdf8 0%, transparent 55%),' +
@@ -3578,6 +4038,27 @@ function setWallpaper(id) {
         desktop.style.backgroundSize = 'cover';
         desktop.style.backgroundRepeat = 'no-repeat';
         desktop.style.backgroundPosition = 'center';
+        desktop.style.animation = 'wallpaperAuroraMove 30s ease-in-out infinite alternate';
+    } else if (id === 'triangulum-ocean') {
+        desktop.style.backgroundImage =
+            'radial-gradient(circle at 0% 0%, #22c1c3 0%, transparent 55%),' +
+            'radial-gradient(circle at 100% 100%, #0f172a 0%, transparent 55%),' +
+            'linear-gradient(135deg, #0f172a 0%, #1d4ed8 50%, #22c1c3 100%)';
+        desktop.style.backgroundSize = 'cover';
+        desktop.style.backgroundRepeat = 'no-repeat';
+        desktop.style.backgroundPosition = 'center';
+        desktop.style.animation = 'wallpaperOceanDrift 40s linear infinite';
+    } else if (id === 'triangulum-grid') {
+        desktop.style.backgroundImage =
+            'radial-gradient(circle at 0% 0%, #22d3ee 0%, transparent 55%),' +
+            'radial-gradient(circle at 100% 100%, #a855f7 0%, transparent 55%),' +
+            'linear-gradient(135deg, #020617 0%, #0b1120 100%),' +
+            'repeating-linear-gradient(90deg, rgba(148,163,184,0.15) 0, rgba(148,163,184,0.15) 1px, transparent 1px, transparent 16px),' +
+            'repeating-linear-gradient(180deg, rgba(148,163,184,0.15) 0, rgba(148,163,184,0.15) 1px, transparent 1px, transparent 16px)';
+        desktop.style.backgroundSize = 'cover';
+        desktop.style.backgroundRepeat = 'no-repeat';
+        desktop.style.backgroundPosition = 'center';
+        desktop.style.animation = 'wallpaperGridPulse 12s ease-in-out infinite';
     } else if (id === 'custom' && customWallpaperData) {
         desktop.style.backgroundImage = `url('${customWallpaperData}')`;
         desktop.style.backgroundSize = 'cover';
@@ -3950,7 +4431,7 @@ function installApp(appId, button) {
 // Initialize on load
 window.addEventListener('load', () => {
     localStorage.setItem('os-start-time', Date.now());
-    hideBootScreen();
+    startBootSequence();
     
     // Load quick settings
     const quickSettings = JSON.parse(localStorage.getItem('quick-settings') || '{}');
